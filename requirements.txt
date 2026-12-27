@@ -1,0 +1,5 @@
+fastapi==0.168.0          # web framework: routing, request validation, API docs
+uvicorn==0.56.0           # ASGI server that runs the FastAPI app and its async event loop
+httpx==0.29.0             # async HTTP client used to call Groq and Gemini
+pydantic==2.14.4          # data models and validation, used in schemas.py
+pydantic-settings==2.16.4 # loads settings and secrets from the environment or .env
