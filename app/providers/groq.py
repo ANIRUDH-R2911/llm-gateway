@@ -5,7 +5,8 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 
 class GroqProvider(Provider): 
-    name = "groq" 
+    name = "groq"
+    reasoning_effort = "low" 
 
     async def generate(self, prompt: str, max_tokens: int, temperature: float) -> ProviderResult:
         headers = {
@@ -16,7 +17,7 @@ class GroqProvider(Provider):
             "messages": [{"role": "user", "content": prompt}],
             "max_completion_tokens": max_tokens,  
             "temperature": temperature,  
-            "reasoning_effort": "low", 
+            "reasoning_effort": self.reasoning_effort,
             "include_reasoning": False, 
         }  
         data = await self._post(GROQ_URL, headers, body)  
