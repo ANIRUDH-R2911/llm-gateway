@@ -1,0 +1,20 @@
+{"id": "q1", "difficulty": "easy", "check": "number", "prompt": "What is 17 * 24? Reply with only the answer.", "answer": "408"}
+{"id": "q2", "difficulty": "easy", "check": "number", "prompt": "A shirt costs $40 and is discounted by 25%. What is the new price in dollars? Reply with only the answer.", "answer": "30"}
+{"id": "q3", "difficulty": "easy", "check": "exact", "prompt": "What is the capital of India? Reply with only the answer.", "answer": "New Delhi"}
+{"id": "q4", "difficulty": "easy", "check": "exact", "prompt": "What is the chemical symbol for sodium? Reply with only the answer.", "answer": "Na"}
+{"id": "q5", "difficulty": "easy", "check": "number", "prompt": "How many minutes are in 3.5 hours? Reply with only the answer.", "answer": "210"}
+{"id": "q6", "difficulty": "easy", "check": "exact", "prompt": "Which is larger, 0.9 or 0.11? Reply with only the answer.", "answer": "0.9"}
+{"id": "q7", "difficulty": "easy", "check": "exact", "prompt": "What is the past tense of the verb 'go'? Reply with only the answer.", "answer": "went"}
+{"id": "q8", "difficulty": "easy", "check": "number", "prompt": "What is the next number in the sequence 2, 4, 8, 16? Reply with only the answer.", "answer": "32"}
+{"id": "q9", "difficulty": "easy", "check": "exact", "prompt": "Is 51 a prime number? Answer yes or no. Reply with only the answer.", "answer": "no"}
+{"id": "q10", "difficulty": "easy", "check": "exact", "prompt": "Spell the word 'cricket' backwards. Reply with only the answer.", "answer": "tekcirc"}
+{"id": "q11", "difficulty": "hard", "check": "number", "prompt": "How many prime numbers are there between 100 and 150? Reply with only the answer.", "answer": "10"}
+{"id": "q12", "difficulty": "hard", "check": "number", "prompt": "What is the remainder when 7^100 is divided by 13? Reply with only the answer.", "answer": "9"}
+{"id": "q13", "difficulty": "hard", "check": "number", "prompt": "How many trailing zeros does 200! have? Reply with only the answer.", "answer": "49"}
+{"id": "q14", "difficulty": "hard", "check": "exact", "prompt": "What day of the week was 15 August 1947? Reply with only the answer.", "answer": "Friday"}
+{"id": "q15", "difficulty": "hard", "check": "number", "prompt": "How many distinct arrangements are there of the letters in BANANA? Reply with only the answer.", "answer": "60"}
+{"id": "q16", "difficulty": "hard", "check": "number", "prompt": "How many times does the letter 'e' appear in: 'The evening breeze seemed to freeze every leaf'? Reply with only the answer.", "answer": "15"}
+{"id": "q17", "difficulty": "hard", "check": "number", "prompt": "A bat and a ball cost $1.10. The bat costs $1.00 more than the ball. How many cents does the ball cost? Reply with only the answer.", "answer": "5"}
+{"id": "q18", "difficulty": "hard", "check": "number", "prompt": "What does this Python expression evaluate to: sum(i*i for i in range(10) if i % 3 == 0) Reply with only the answer.", "answer": "126"}
+{"id": "q19", "difficulty": "hard", "check": "number", "prompt": "In how many ways can you make 25 cents using pennies, nickels and dimes? Reply with only the answer.", "answer": "12"}
+{"id": "q20", "difficulty": "hard", "check": "exact", "prompt": "Dhoni is taller than Sachin. Gavasker is shorter than Sachin. Ishanth is taller than Dhoni. Who is second tallest? Reply with only the answer.", "answer": "Dhoni"}
