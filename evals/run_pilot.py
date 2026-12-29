@@ -15,9 +15,11 @@ from app.providers.groq import GroqProvider
 SETUPS = {
     "groq-low": ("groq", "reasoning_effort", "low"),
     "groq-high": ("groq", "reasoning_effort", "high"),
+    "groq-120b-low": ("groq", "reasoning_effort", "low"),
     "gemini-minimal": ("gemini", "thinking_level", "minimal"),
     "gemini-high": ("gemini", "thinking_level", "high"),
 }
+GROQ_MODELS = {"groq-120b-low": "openai/gpt-oss-120b"}
 MAX_TOKENS = 4096
 PAUSE_SECONDS = 7
 RETRY_WAIT_SECONDS = 30
@@ -97,7 +99,8 @@ async def main() -> None:
     settings = get_settings()
     async with httpx.AsyncClient(timeout=settings.provider_timeout_seconds) as client:
         if name == "groq":
-            provider = GroqProvider(client, settings.groq_api_key.get_secret_value(), settings.cheap_model)
+            model = GROQ_MODELS.get(args.setup, settings.cheap_model)
+            provider = GroqProvider(client, settings.groq_api_key.get_secret_value(), model)
         else:
             provider = GeminiProvider(client, settings.gemini_api_key.get_secret_value(), settings.strong_model)
         setattr(provider, attribute, level)
