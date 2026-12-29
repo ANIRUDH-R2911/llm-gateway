@@ -1,0 +1,20 @@
+{"id": "q1", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "408", "correct": true, "truncated": false, "input_tokens": 85, "output_tokens": 19, "cost_usd": 2.1289999999999998e-05, "latency_s": 0.491}
+{"id": "q2", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "30", "correct": true, "truncated": false, "input_tokens": 97, "output_tokens": 28, "cost_usd": 2.657e-05, "latency_s": 0.36}
+{"id": "q3", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "New Delhi", "correct": true, "truncated": false, "input_tokens": 84, "output_tokens": 21, "cost_usd": 2.184e-05, "latency_s": 0.262}
+{"id": "q4", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "Na", "correct": true, "truncated": false, "input_tokens": 85, "output_tokens": 14, "cost_usd": 1.949e-05, "latency_s": 0.208}
+{"id": "q5", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "210", "correct": true, "truncated": false, "input_tokens": 88, "output_tokens": 24, "cost_usd": 2.36e-05, "latency_s": 0.487}
+{"id": "q6", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "0.9", "correct": true, "truncated": false, "input_tokens": 91, "output_tokens": 26, "cost_usd": 2.4829999999999998e-05, "latency_s": 0.455}
+{"id": "q7", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "went", "correct": true, "truncated": false, "input_tokens": 88, "output_tokens": 20, "cost_usd": 2.216e-05, "latency_s": 0.362}
+{"id": "q8", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "32", "correct": true, "truncated": false, "input_tokens": 97, "output_tokens": 18, "cost_usd": 2.2970000000000002e-05, "latency_s": 0.389}
+{"id": "q9", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "no", "correct": true, "truncated": false, "input_tokens": 89, "output_tokens": 28, "cost_usd": 2.521e-05, "latency_s": 0.172}
+{"id": "q10", "difficulty": "easy", "model": "openai/gpt-oss-20b", "text": "tekcirc", "correct": true, "truncated": false, "input_tokens": 86, "output_tokens": 27, "cost_usd": 2.434e-05, "latency_s": 0.417}
+{"id": "q11", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "10", "correct": true, "truncated": false, "input_tokens": 90, "output_tokens": 38, "cost_usd": 2.898e-05, "latency_s": 0.31}
+{"id": "q12", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "9", "correct": true, "truncated": false, "input_tokens": 92, "output_tokens": 239, "cost_usd": 0.00010167999999999999, "latency_s": 0.551}
+{"id": "q13", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "49", "correct": true, "truncated": false, "input_tokens": 87, "output_tokens": 53, "cost_usd": 3.387e-05, "latency_s": 0.361}
+{"id": "q14", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "Friday", "correct": true, "truncated": false, "input_tokens": 90, "output_tokens": 268, "cost_usd": 0.00011177999999999999, "latency_s": 0.563}
+{"id": "q15", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "60", "correct": true, "truncated": false, "input_tokens": 90, "output_tokens": 75, "cost_usd": 4.23e-05, "latency_s": 0.582}
+{"id": "q16", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "8", "correct": false, "truncated": false, "input_tokens": 99, "output_tokens": 53, "cost_usd": 3.590999999999999e-05, "latency_s": 0.342}
+{"id": "q17", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "5", "correct": true, "truncated": false, "input_tokens": 108, "output_tokens": 20, "cost_usd": 2.5560000000000003e-05, "latency_s": 0.213}
+{"id": "q18", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "126", "correct": true, "truncated": false, "input_tokens": 104, "output_tokens": 51, "cost_usd": 3.604e-05, "latency_s": 0.193}
+{"id": "q19", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "12", "correct": true, "truncated": false, "input_tokens": 96, "output_tokens": 156, "cost_usd": 7.247999999999998e-05, "latency_s": 0.597}
+{"id": "q20", "difficulty": "hard", "model": "openai/gpt-oss-20b", "text": "Ishanth", "correct": false, "truncated": false, "input_tokens": 107, "output_tokens": 134, "cost_usd": 6.643e-05, "latency_s": 0.472}
