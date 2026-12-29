@@ -1,0 +1,4 @@
+# runtime packages, so one install command covers everything
+-r requirements.txt
+# test runner, not needed in the Docker image
+pytest==9.2.0
