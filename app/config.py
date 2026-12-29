@@ -5,8 +5,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PRICES = {
     "openai/gpt-oss-20b": (0.17, 0.36),
+    "openai/gpt-oss-120b": (0.33, 0.71),
     "gemini-3.5-flash-lite": (0.30, 2.50),
-    "gemini-3.8-flash": (1.50, 7.50),
 }
 
 
