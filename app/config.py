@@ -18,7 +18,8 @@ class Settings(BaseSettings):
     gateway_api_keys: SecretStr
 
     cheap_model: str = "openai/gpt-oss-20b"
-    strong_model: str = "gemini-3.5-flash-lite"
+    strong_model: str = "openai/gpt-oss-120b"
+    fallback_model: str = "gemini-3.5-flash-lite"
     provider_timeout_seconds: float = 30.0
 
 
