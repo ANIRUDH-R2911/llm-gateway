@@ -1,0 +1,76 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from app import main
+from app.config import Settings, get_settings
+from app.providers.base import ProviderError
+from app.router import Router
+from app.schemas import ProviderResult, Usage
+
+SETTINGS = Settings(
+    env_file=None,
+    groq_api_key="test",
+    gemini_api_key="test",
+    gateway_api_keys="key-one, key-two",
+)
+
+
+class FakeProvider:
+    def __init__(self, error=None):
+        self.error = error
+        self.calls = 0
+
+    async def generate(self, prompt, max_tokens, temperature):
+        self.calls += 1
+        if self.error:
+            raise self.error
+        usage = Usage(input_tokens=1_000_000, output_tokens=0)
+        return ProviderResult(
+            text="hi", provider="fake", model="openai/gpt-oss-20b", usage=usage
+        )
+
+
+@pytest.fixture
+def provider():
+    fake = FakeProvider()
+    main.app.dependency_overrides[get_settings] = lambda: SETTINGS
+    main.app.state.router = Router(cheap=fake, strong=fake)
+    yield fake
+    main.app.dependency_overrides.clear()
+
+
+client = TestClient(main.app)
+
+
+@pytest.mark.parametrize("headers", [{}, {"X-API-Key": "wrong"}, {"X-API-Key": ""}])
+def test_rejects_bad_key(provider, headers):
+    response = client.post("/v1/chat", json={"prompt": "hello"}, headers=headers)
+    assert response.status_code == 401
+    assert provider.calls == 0
+
+
+@pytest.mark.parametrize("key", ["key-one", "key-two"])
+def test_chat_success(provider, key):
+    response = client.post(
+        "/v1/chat", json={"prompt": "hello"}, headers={"X-API-Key": key}
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert (body["text"], body["tier"]) == ("hi", "cheap")
+    assert body["cost_usd"] == pytest.approx(0.17)
+
+
+def test_provider_failure_returns_502(provider):
+    provider.error = ProviderError("secret detail", retryable=True)
+    response = client.post(
+        "/v1/chat", json={"prompt": "hello"}, headers={"X-API-Key": "key-one"}
+    )
+    assert response.status_code == 502
+    assert "secret detail" not in response.text
+
+
+def test_lifespan_builds_router(monkeypatch):
+    monkeypatch.setattr(main, "get_settings", lambda: SETTINGS)
+    with TestClient(main.app) as live:
+        assert live.get("/health").status_code == 200
+        assert main.app.state.router.providers["strong"].model == "openai/gpt-oss-120b"
