@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     strong_model: str = "openai/gpt-oss-120b"
     fallback_model: str = "gemini-3.5-flash-lite"
     provider_timeout_seconds: float = 30.0
+    cache_ttl_seconds: float = 3600.0
+    cache_max_entries: int = 1000
 
 
 @lru_cache

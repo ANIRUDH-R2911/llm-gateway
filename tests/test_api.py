@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main
+from app.cache import ExactCache
 from app.config import Settings, get_settings
 from app.providers.base import ProviderError
 from app.router import Router
@@ -16,6 +17,8 @@ SETTINGS = Settings(
 
 
 class FakeProvider:
+    model = "openai/gpt-oss-20b"
+
     def __init__(self, error=None):
         self.error = error
         self.calls = 0
@@ -35,6 +38,7 @@ def provider():
     fake = FakeProvider()
     main.app.dependency_overrides[get_settings] = lambda: SETTINGS
     main.app.state.router = Router(cheap=fake, strong=fake)
+    main.app.state.cache = ExactCache(ttl_seconds=60, max_entries=10)
     yield fake
     main.app.dependency_overrides.clear()
 
@@ -74,3 +78,26 @@ def test_lifespan_builds_router(monkeypatch):
     with TestClient(main.app) as live:
         assert live.get("/health").status_code == 200
         assert main.app.state.router.providers["strong"].model == "openai/gpt-oss-120b"
+
+def post(**extra):
+    return client.post("/v1/chat", json={"prompt": "hello", **extra}, headers={"X-API-Key": "key-one"})
+
+
+def test_repeat_request_is_cached(provider):
+    first, second = post().json(), post().json()
+    assert (first["cached"], second["cached"]) == (False, True)
+    assert second["cost_usd"] == 0
+    assert provider.calls == 1
+
+
+def test_nonzero_temperature_skips_cache(provider):
+    post(temperature=0.7)
+    assert post(temperature=0.7).json()["cached"] is False
+    assert provider.calls == 2
+
+
+def test_failures_are_not_cached(provider):
+    provider.error = ProviderError("down", retryable=True)
+    assert post().status_code == 502
+    provider.error = None
+    assert post().json()["cached"] is False
