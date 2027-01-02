@@ -5,6 +5,7 @@ from app import main
 from app.cache import ExactCache
 from app.config import Settings, get_settings
 from app.providers.base import ProviderError
+from app.ratelimit import RateLimiter
 from app.router import Router
 from app.schemas import ProviderResult, Usage
 
@@ -39,6 +40,7 @@ def provider():
     main.app.dependency_overrides[get_settings] = lambda: SETTINGS
     main.app.state.router = Router(cheap=fake, strong=fake)
     main.app.state.cache = ExactCache(ttl_seconds=60, max_entries=10)
+    main.app.state.limiter = RateLimiter(per_minute=60, burst=100)
     yield fake
     main.app.dependency_overrides.clear()
 
@@ -79,8 +81,11 @@ def test_lifespan_builds_router(monkeypatch):
         assert live.get("/health").status_code == 200
         assert main.app.state.router.providers["strong"].model == "openai/gpt-oss-120b"
 
+
 def post(**extra):
-    return client.post("/v1/chat", json={"prompt": "hello", **extra}, headers={"X-API-Key": "key-one"})
+    return client.post(
+        "/v1/chat", json={"prompt": "hello", **extra}, headers={"X-API-Key": "key-one"}
+    )
 
 
 def test_repeat_request_is_cached(provider):
@@ -101,3 +106,11 @@ def test_failures_are_not_cached(provider):
     assert post().status_code == 502
     provider.error = None
     assert post().json()["cached"] is False
+
+
+def test_rate_limit_returns_429(provider):
+    main.app.state.limiter = RateLimiter(per_minute=1, burst=1)
+    assert post().status_code == 200
+    response = post()
+    assert response.status_code == 429
+    assert int(response.headers["Retry-After"]) > 0

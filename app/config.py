@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     provider_timeout_seconds: float = 30.0
     cache_ttl_seconds: float = 3600.0
     cache_max_entries: int = 1000
+    rate_limit_per_minute: int = 20
+    rate_limit_burst: int = 5
 
 
 @lru_cache
